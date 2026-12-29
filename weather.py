@@ -10,7 +10,7 @@ def find_city(name):
 
     data = response.json()
     results = data.get("results")
-    if results is None:
+    if not results:
         return None
 
     city = results[0]
@@ -40,5 +40,20 @@ def get_weather(latitude, longitude):
         return None
     return current_result["temperature_2m"], current_result["wind_speed_10m"]
 
-latitude, longitude = find_city("Boston")
-print(get_weather(latitude, longitude))
+def main():
+    name = input("City: ").strip()
+    location = find_city(name)
+    if location is None:
+        print (f"Could not find {name}")
+        return
+
+    latitude, longitude = location
+    weather = get_weather(latitude, longitude)
+    if weather is None:
+        print(f"No weather available for {name}")
+        return
+    temp, wind = weather
+    print(f"{name}: {temp}°C, wind {wind} km/h")
+
+if __name__ == "__main__":
+    main()
