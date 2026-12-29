@@ -8,7 +8,7 @@ It uses the free Open-Meteo API in two steps: first it finds the city's latitude
 
 ```
 City: Boston
-Boston: 3.2°C, wind 14.5 km/h
+Boston: 4.1°C, wind 16.3 km/h
 ```
 
 If the city can't be found, it tells you instead of crashing.

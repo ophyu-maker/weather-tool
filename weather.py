@@ -17,17 +17,6 @@ def find_city(name):
     city = results[0]
     return city["latitude"], city["longitude"]
 
-
-# response = requests.get(WEATHER_URL, params={
-#     "latitude": 42.35843,
-#     "longitude": -71.05977,
-#     "current": "temperature_2m,wind_speed_10m",
-# })
-# data = response.json()
-# result = data.get("current")
-# print(result["temperature_2m"], result['wind_speed_10m'])
-
-
 def get_weather(latitude, longitude):
     response = requests.get(
         WEATHER_URL,
