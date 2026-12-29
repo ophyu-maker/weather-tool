@@ -3,6 +3,7 @@ import requests
 CITY_URL = "https://geocoding-api.open-meteo.com/v1/search"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 
+
 def find_city(name):
     response = requests.get(CITY_URL, params={"name": name, "count": "1"})
     if response.status_code != 200:
@@ -26,12 +27,16 @@ def find_city(name):
 # result = data.get("current")
 # print(result["temperature_2m"], result['wind_speed_10m'])
 
+
 def get_weather(latitude, longitude):
-    response = requests.get(WEATHER_URL, params={
-    "latitude": latitude,
-    "longitude": longitude,
-    "current": "temperature_2m,wind_speed_10m",
-    })
+    response = requests.get(
+        WEATHER_URL,
+        params={
+            "latitude": latitude,
+            "longitude": longitude,
+            "current": "temperature_2m,wind_speed_10m",
+        },
+    )
     if response.status_code != 200:
         return None
     data = response.json()
@@ -40,11 +45,12 @@ def get_weather(latitude, longitude):
         return None
     return current_result["temperature_2m"], current_result["wind_speed_10m"]
 
+
 def main():
     name = input("City: ").strip()
     location = find_city(name)
     if location is None:
-        print (f"Could not find {name}")
+        print(f"Could not find {name}")
         return
 
     latitude, longitude = location
@@ -54,6 +60,7 @@ def main():
         return
     temp, wind = weather
     print(f"{name}: {temp}°C, wind {wind} km/h")
+
 
 if __name__ == "__main__":
     main()
