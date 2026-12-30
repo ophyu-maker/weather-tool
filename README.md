@@ -42,5 +42,7 @@ The tests use fake responses, so they don't need the internet.
 - Chaining two API calls, where the second one needs the result of the first
 - An API can answer with status 200 and still have no results, so checking the status code isn't enough
 - Testing code that calls an API without using the real website
+- Adding a 2-second timeout, so the tool doesn't hang when a website is slow
+- Trying up to 3 times with exponential backoff (waiting longer after each try) when a request times out or gets a 429 "too many requests" answer
 
 Weather data by [Open-Meteo](https://open-meteo.com/)
